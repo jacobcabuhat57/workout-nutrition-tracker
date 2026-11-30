@@ -25,6 +25,9 @@ public class Main {
                 case "1":
                     logWorkout();
                     break;
+                case "3":
+                    logFood();
+                    break;
                 case "7":
                     return;
                 default:
@@ -48,5 +51,25 @@ public class Main {
                 + " | Sets: " + sets
                 + " | Reps: " + reps);
         System.out.println("Workout added!");
+    }
+
+    static void logFood() {
+        System.out.print("Food: ");
+        String food = sc.nextLine();
+        System.out.print("Calories: ");
+        String calories = sc.nextLine();
+        System.out.print("Protein: ");
+        String protein = sc.nextLine();
+        System.out.print("Carbs: ");
+        String carbs = sc.nextLine();
+        System.out.print("Fat: ");
+        String fat = sc.nextLine();
+
+        foods.add(LocalDate.now() + " | " + food
+            + " | Calories: " + calories
+            + " | Protein: " + protein
+            + " | Carbs: " + carbs
+            + " | Fat: " + fat);
+        System.out.println("Food added!"); 
     }
 }
