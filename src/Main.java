@@ -22,11 +22,31 @@ public class Main {
 	    String choice = sc.nextLine();
 	    
 	    switch (choice) {
+		case "1":
+		    logWorkout();
+		    break;
 	        case "7":
 		    return; 
 		default: 
 		    System.out.println("Option unavailable."); 
 	    }
 	}
+    }
+    
+    static void logWorkout() {
+	System.out.print("Exercise: ");
+	String exercise = sc.nextLine();
+	System.out.print("Weight: ");
+	String weight = sc.nextLine();
+	System.out.print("Sets: ");
+	String sets = sc.nextLine();
+	System.out.print("Reps: ");
+	String reps = sc.nextLine();
+	
+	workouts.add(LocalDate.now() + " | " + exercise
+		+ " | Weight: " + weight
+		+ " | Sets: " + sets
+		+ " | Reps: " + reps);
+	System.out.println("Workout added!");
     }
 }
