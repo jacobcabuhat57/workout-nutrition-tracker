@@ -25,8 +25,14 @@ public class Main {
                 case "1":
                     logWorkout();
                     break;
+                case "2":
+                    view(workouts);
+                    break;
                 case "3":
                     logFood();
+                    break;
+                case "4":
+                    view(foods); 
                     break;
                 case "7":
                     return;
@@ -71,5 +77,17 @@ public class Main {
             + " | Carbs: " + carbs
             + " | Fat: " + fat);
         System.out.println("Food added!"); 
+    }
+
+    static void view(ArrayList<String> entries) {
+
+        if (entries.isEmpty()) {
+            System.out.println("No entries yet.");
+        }
+
+        for (int i = 0; i < entries.size(); i++) {
+            System.out.println((i + 1) + ". " + entries.get(i));
+        }
+
     }
 }
