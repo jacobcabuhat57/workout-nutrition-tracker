@@ -19,7 +19,6 @@ The program will use a text menu where I can:
 - View daily nutrition totals.
 - Edit or delete incorrect entries.
 - Save and load entries between sessions.
-- View a basic weekly summary of workouts and nutrition.
 
 ## Planned Tech Stack
 
@@ -38,11 +37,7 @@ The program will use a text menu where I can:
 
 ## Setup
 
-The project is currently in the planning stage.
-There is no runnable application yet.
-
-A Java JDK will be required. Specific installation and compilation
-instructions will be added when the first working version is ready.
+A Java JDK will be required.
 
 ## Usage
 
