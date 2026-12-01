@@ -3,11 +3,16 @@ import java.io.*;
 import java.time.LocalDate;
 
 public class Main {
+
     static ArrayList<String> workouts = new ArrayList<>();
     static ArrayList<String> foods = new ArrayList<>();
     static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
+
+        load("workouts.txt", workouts); 
+        load("foods.txt", foods); 
+
         while (true) {
             System.out.println("\nWorkout and Nutrition Tracker");
             System.out.println("1. Log workout");
@@ -16,7 +21,7 @@ public class Main {
             System.out.println("4. View nutrition");
             System.out.println("5. Delete workout");
             System.out.println("6. Delete food");
-            System.out.println("7. Exit");
+            System.out.println("7. Save and exit");
             System.out.print("Choice: ");
 
             String choice = sc.nextLine();
@@ -41,6 +46,9 @@ public class Main {
                     delete(foods);
                     break;
                 case "7":
+                    save("workouts.txt", workouts);
+                    save("foods.txt", foods);
+                    System.out.println("Progress saved!");
                     return;
                 default:
                     System.out.println("Option unavailable.");
@@ -112,6 +120,26 @@ public class Main {
             System.out.println("Entry deleted.");
         } catch (NumberFormatException | IndexOutOfBoundsException e) {
             System.out.println("Invalid entry.");
+        }
+    }
+
+    static void save(String filename, ArrayList<String> entries) {
+        try (PrintWriter writer = new PrintWriter(filename)) {
+            for (String entry : entries) {
+                writer.println(entry);
+            }
+        } catch (IOException e) {
+            System.out.println("Could not save file.");
+        }
+    }
+
+    static void load(String filename, ArrayList<String> entries) {
+        try (Scanner reader = new Scanner(new File(filename))) {
+            while (reader.hasNextLine()) {
+                entries.add(reader.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            // First time running the program.
         }
     }
 }
