@@ -2,6 +2,8 @@
 
 IMPORTANT!!! PLEASE READ THIS! — I tried to create a channel to post the video i made, but youtube restricted my attempts to create a channel name and said i had to wait 24 hours, which was past the final due date. I'm uploading the video I made here in the repo, please consider giving half credit for the video part of the rubic as I've never uploaded a video to youtube before and didn't realize this was going to be an issue. Thank you for your consideration. 
 
+Link to youtube video: https://youtu.be/HwFNT6KEiA8?is=lZ3JgnPhDG63ZlL3
+
 
 
 Short description of project: A Java command-line tool for tracking workouts, nutrition, and weekly progress.
