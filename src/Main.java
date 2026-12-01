@@ -34,6 +34,12 @@ public class Main {
                 case "4":
                     view(foods); 
                     break;
+                case "5":
+                    delete(workouts);
+                    break;
+                case "6":
+                    delete(foods);
+                    break;
                 case "7":
                     return;
                 default:
@@ -89,5 +95,23 @@ public class Main {
             System.out.println((i + 1) + ". " + entries.get(i));
         }
 
+    }
+
+    static void delete(ArrayList<String> entries) {
+        if (entries.isEmpty()) {
+            System.out.println("No entries to delete.");
+            return;
+        }
+
+        view(entries);
+        System.out.print("Entry number to delete: ");
+
+        try {
+            int index = Integer.parseInt(sc.nextLine()) - 1;
+            entries.remove(index);
+            System.out.println("Entry deleted.");
+        } catch (NumberFormatException | IndexOutOfBoundsException e) {
+            System.out.println("Invalid entry.");
+        }
     }
 }
